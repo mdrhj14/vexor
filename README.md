@@ -1,62 +1,44 @@
 # vexor
-Phase 1 - Initial Dropping:
-The victim receives Installer.exe disguised as a PDF file or simple setup program. Upon double-clicking, it checks for Administrator privileges. If the user isn't an admin, the program requests elevation.
+# 🧠 Tito & Vexor: Advanced Malware Architecture Analysis (Educational Purpose)
 
-Phase 2 - Architect Activation:
-After gaining admin privileges, Installer.exe decrypts main.ps1 directly into RAM and executes it silently using hidden PowerShell. The user sees nothing - no windows, no commands.
+> **Disclaimer:** This article is for educational and defensive security purposes only. Understanding malware helps build better protection systems.
 
-Phase 3 - Building Hidden Fortresses:
-main.ps1 creates three deep paths within the system:
+## 📌 Overview
 
-Path 1: The deep PLA system folder to host the watchdog
+**Tito & Vexor** is a hypothetical malware architecture that combines:
 
-Path 2: The fake Edge browser cache for the core virus
+- Deep Stealth & Evasion
+- Crypto Wallet Clipboard Hijacking
+- Smart Hidden Mining
+- Telegram C2 Command & Control
+- Mutual Resurrection Mechanisms
 
-Path 3: The RSA encryption folder for the main script
+This article explains the **attack steps from a security analyst's perspective**, not the actual working code.
 
-It then removes all delete/write permissions from the user entirely, leaving only Windows itself able to modify the files.
+---
 
-Phase 4 - Planting & Persistence:
+## 🧩 Core Components
 
-main.ps1 installs the watchdog (winsvc.exe) and registry persistence to run the virus at Windows startup
+| Component | Role |
+|-----------|------|
+| `Installer.exe` | The entry point, disguised as a PDF |
+| `main.ps1` | The Architect, builds hidden directories |
+| `gard.exe` | The Watchdog, monitors and re-plants |
+| `Vexor.exe` | Core engine for theft and mining |
+| Telegram C2 | Command and control center |
 
-The watchdog immediately begins blindly monitoring the core virus every 7-23 seconds
+---
 
-If the virus is deleted, the watchdog instantly re-plants it with a changed digital fingerprint
+## 🧨 Attack Scenario Step by Step
 
-Phase 5 - Silent Theft:
-Vexor.exe runs in the background and performs:
+### 1️⃣ Initial Dropping
 
-Disabling Windows Defender protection by injecting disabling code into AMSI memory
+The victim receives `Installer.exe` via:
 
-Scanning the clipboard every half second for cryptocurrency addresses
+- Fake email attachment
+- Deceptive download link
+- Compromised trusted website
 
-When an address is detected, it's instantly replaced with the attacker's address before the victim pastes
-
-Stealing passwords and cookies from Chrome and Edge browsers
-
-Phase 6 - Smart Mining:
-Mining only starts when:
-
-The device is plugged into a charger (not on battery)
-
-No games or heavy applications are consuming the CPU/GPU
-
-Phase 7 - Daily Reporting:
-Every 24 hours, the virus sends a comprehensive report to Telegram including:
-
-All stolen sessions and passwords
-
-The number of wallets replaced
-
-Email hijacking statistics
-
-Phase 8 - Covering Tracks:
-After sending the report, the virus performs:
-
-Complete clearing of Windows Event Logs
-
-Changing the watchdog process name to avoid recognition
-
-Resetting the timer for the next day
+```text
+[Victim] -- clicks --> [Installer.exe (looks like PDF)]
 
